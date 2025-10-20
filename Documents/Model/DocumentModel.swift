@@ -27,6 +27,11 @@ final class DocumentModel: Codable {
         
     }
     
+    func sortedItems(ascending: Bool) -> [String] {
+        let sorted = items.sorted()
+        return ascending ? sorted : sorted.reversed()
+    }
+    
     func addItem(with title: String, content: String)
     {
         let url = URL(filePath: path + "/" + title + ".txt")
@@ -50,5 +55,12 @@ final class DocumentModel: Codable {
         var objcBool: ObjCBool = false
         FileManager.default.fileExists(atPath: path + "/" + items[index], isDirectory: &objcBool)
         return objcBool.boolValue
+    }
+    
+    func isPathFolder(named itemName: String) -> Bool {
+        var isDir: ObjCBool = false
+        let fullPath = path + "/" + itemName
+        FileManager.default.fileExists(atPath: fullPath, isDirectory: &isDir)
+        return isDir.boolValue
     }
 }

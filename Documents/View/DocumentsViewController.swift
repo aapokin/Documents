@@ -1,5 +1,5 @@
 //
-//  ViewController.swift
+//  DocumentsViewController.swift
 //  Documents
 //
 //  Created by Artem Apokin on 09.10.2025.
@@ -7,9 +7,14 @@
 
 import UIKit
 
-class ViewController: UIViewController, UIImagePickerControllerDelegate & UINavigationControllerDelegate {
+class DocumentsViewController: UIViewController, UIImagePickerControllerDelegate & UINavigationControllerDelegate {
     
+
     var model = DocumentModel(path: NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0])
+
+    private var ascending: Bool {
+            return Settings.shared.sortAscending
+        }
     
     private var tableView = UITableView(frame: .zero, style: .plain)
 
@@ -20,6 +25,8 @@ class ViewController: UIViewController, UIImagePickerControllerDelegate & UINavi
         tableView.dataSource = self
         tableView.delegate = self
         
+        
+        
         let createFolderButton = UIBarButtonItem(image: UIImage(systemName: "folder.badge.plus"), style: .plain, target: self, action: #selector(didTapCreateFolder))
         let createItemButton = UIBarButtonItem(image: UIImage(systemName: "square.and.arrow.up"), style: .plain, target: self, action: #selector(didTapCreateItem))
         let pickImageButton = UIBarButtonItem(image: UIImage(systemName: "photo"), style: .plain, target: self, action: #selector(didTapAddImage))
@@ -29,6 +36,9 @@ class ViewController: UIViewController, UIImagePickerControllerDelegate & UINavi
             
         
         view.addSubview(tableView)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(settingsChanged), name: .settingsChanged, object: nil)
+        
         tableView.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             tableView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
@@ -38,6 +48,10 @@ class ViewController: UIViewController, UIImagePickerControllerDelegate & UINavi
             ])
         
     }
+    
+    @objc private func settingsChanged() {
+           tableView.reloadData()
+       }
     
     @objc private func didTapCreateFolder() {
         TextPicker.shared.showAddFolder(in: self) { [weak self] title in
@@ -63,18 +77,23 @@ class ViewController: UIViewController, UIImagePickerControllerDelegate & UINavi
 
 }
 
-extension ViewController: UITableViewDataSource {
+extension DocumentsViewController: UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         model.items.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = UITableViewCell()
-        var config = UIListContentConfiguration.cell()
-        config.text = model.items[indexPath.row]
-        cell.contentConfiguration = config
-        cell.accessoryType = model.isPathFolder(index: indexPath.row) ? .disclosureIndicator : .none
+        let itemName = model.sortedItems(ascending: ascending)[indexPath.row]
+        let cell = UITableViewCell(style: .default, reuseIdentifier: nil)
+        cell.textLabel?.text = itemName
+        
+        // Проверяем, папка ли это, по имени
+        if model.isPathFolder(named: itemName) {
+            cell.accessoryType = .disclosureIndicator
+        } else {
+            cell.accessoryType = .none
+        }
         return cell
     }
     
@@ -82,7 +101,7 @@ extension ViewController: UITableViewDataSource {
 
 }
 
-extension ViewController: UITableViewDelegate {
+extension DocumentsViewController: UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
         return true
@@ -96,9 +115,11 @@ extension ViewController: UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        if model.isPathFolder(index: indexPath.row) {
-            let vc = ViewController()
-            vc.model.path = model.path + "/" + model.items[indexPath.row]
+        let itemName = model.sortedItems(ascending: ascending)[indexPath.row]
+        
+        if model.isPathFolder(named: itemName) {
+            let vc = DocumentsViewController()
+            vc.model.path = model.path + "/" + itemName
             navigationController?.pushViewController(vc, animated: true)
            
             

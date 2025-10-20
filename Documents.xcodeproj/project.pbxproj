@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		20D39ED72EA0FF62000A2EA5 /* KeychainSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 20D39ED62EA0FF62000A2EA5 /* KeychainSwift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		201BA6B72E97B21C00D9E468 /* Documents.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Documents.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -36,6 +40,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				20D39ED72EA0FF62000A2EA5 /* KeychainSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +83,7 @@
 			);
 			name = Documents;
 			packageProductDependencies = (
+				20D39ED62EA0FF62000A2EA5 /* KeychainSwift */,
 			);
 			productName = Documents;
 			productReference = 201BA6B72E97B21C00D9E468 /* Documents.app */;
@@ -107,6 +113,9 @@
 			);
 			mainGroup = 201BA6AE2E97B21C00D9E468;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				20D39ED52EA0FF62000A2EA5 /* XCRemoteSwiftPackageReference "keychain-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 201BA6B82E97B21C00D9E468 /* Products */;
 			projectDirPath = "";
@@ -335,6 +344,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		20D39ED52EA0FF62000A2EA5 /* XCRemoteSwiftPackageReference "keychain-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/evgenyneu/keychain-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 24.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		20D39ED62EA0FF62000A2EA5 /* KeychainSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 20D39ED52EA0FF62000A2EA5 /* XCRemoteSwiftPackageReference "keychain-swift" */;
+			productName = KeychainSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 201BA6AF2E97B21C00D9E468 /* Project object */;
 }
